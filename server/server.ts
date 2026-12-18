@@ -19,7 +19,30 @@ dns.setServers(["1.1.1.1", "8.8.8.8"]);
 await connectDB();
 
 // Middleware
-app.use(cors());
+// app.use(cors());
+// app.use(express.json());
+// CORS Configuration
+const allowedOrigins = [
+  "http://localhost:5173",
+  "https://social-scheduler-frontend-ksxf.onrender.com",
+];
+
+app.use(
+  cors({
+    origin: (origin, callback) => {
+      if (!origin || allowedOrigins.includes(origin)) {
+        callback(null, true);
+      } else {
+        callback(new Error("Not allowed by CORS"));
+      }
+    },
+    credentials: true,
+    methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+    allowedHeaders: ["Content-Type", "Authorization"],
+  }),
+);
+
+// Body Parser
 app.use(express.json());
 
 const port = process.env.PORT || 3000;
