@@ -24,7 +24,7 @@ await connectDB();
 // CORS Configuration
 const allowedOrigins = [
   "http://localhost:5173",
-  "https://social-scheduler-frontend-ksxf.onrender.com",
+  "https://postpilot-eusi.onrender.com",
 ];
 
 app.use(
