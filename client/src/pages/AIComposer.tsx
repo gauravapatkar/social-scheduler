@@ -9,6 +9,7 @@ import {
   Wand2Icon,
   XIcon,
 } from "lucide-react";
+import { PLATFORMS } from "../assets/assets";
 import api from "../api/axios";
 import toast from "react-hot-toast";
 
